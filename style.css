@@ -1,0 +1,131 @@
+:root {
+  --fg: #e5e7eb;
+  --panel: rgba(11, 18, 37, 0.88);
+  --border: rgba(148, 163, 184, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(circle at 35% 30%, #172554, #020617 55%);
+  color: var(--fg);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.controls,
+.info {
+  position: fixed;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+  backdrop-filter: blur(6px);
+  width: min(280px, calc(100vw - 1rem));
+}
+
+.controls { top: 0.5rem; left: 0.5rem; }
+.info     { top: 0.5rem; right: 0.5rem; }
+
+h1, h2 { margin: 0 0 0.4rem; }
+h1 { font-size: 1rem; }
+h2 { font-size: 0.95rem; }
+
+label {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(148,163,184,0.85);
+  margin: 0.5rem 0 0.2rem;
+}
+
+.divider {
+  border-top: 1px solid var(--border);
+  margin: 0.6rem 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+button,
+input[type="range"],
+input[type="date"] {
+  width: 100%;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #1d4ed8;
+  color: white;
+  padding: 0.45rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+button:hover { background: #2563eb; }
+
+.btn-secondary {
+  background: rgba(30, 64, 175, 0.35);
+  margin-top: 0.35rem;
+}
+.btn-secondary:hover { background: rgba(30, 64, 175, 0.6); }
+
+.btn-focus {
+  margin-top: 0.6rem;
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+.btn-focus:hover:not(:disabled) { background: rgba(245, 158, 11, 0.45); }
+.btn-focus:disabled { opacity: 0.35; cursor: default; }
+.btn-focus.following {
+  background: rgba(245, 158, 11, 0.5);
+  border-color: #f59e0b;
+}
+
+input[type="date"] {
+  background: rgba(30, 64, 175, 0.15);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--fg);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+}
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.5); }
+
+#planetData { font-size: 0.8rem; line-height: 1.5; margin: 0.4rem 0 0; }
+#planetData strong { color: #93c5fd; }
+
+.status {
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(30, 64, 175, 0.22);
+  font-size: 0.78rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .controls,
+  .info {
+    width: calc(100vw - 1rem);
+    position: fixed;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+  .controls { top: 0.5rem; }
+  .info { top: auto; bottom: 0.5rem; }
+}
